@@ -16,7 +16,7 @@ permissions:
 
 env:
   PACKAGE_DIR: .
-  UNITYPACKAGE_FOLDER: VisemeMaker
+  UNITYPACKAGE_FOLDER: Visemix
 
 jobs:
   release:

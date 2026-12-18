@@ -1,4 +1,4 @@
-# VisemeMaker
+# Visemix
 
 ![VisemeMaker](Documentation~/header.png)
 
@@ -14,15 +14,15 @@ without VRChat visemes.
 
 - **VRChat Creator Companion (recommended):** open https://vpm.ladyluh.dev/ and press
   **Add to VCC** (or add `https://vpm.ladyluh.dev/index.json` under Settings →
-  Packages), then add **VisemeMaker** to your project.
-- **.unitypackage:** download `VisemeMaker-<version>.unitypackage` from
+  Packages), then add **Visemix** to your project.
+- **.unitypackage:** download `Visemix-<version>.unitypackage` from
   [Releases](https://github.com/luna-gelmini/VisemeMaker/releases) and drag it into Unity.
 - **Git URL:** Window → Package Manager → **+** → *Add package from git URL* →
   `https://github.com/luna-gelmini/VisemeMaker.git`
 
 ## Use
 
-1. Open **Tools > Viseme Maker** and pick the avatar. The face mesh is picked for you.
+1. Open **Tools > Visemix** and pick the avatar. The face mesh is picked for you.
 2. Check the five vowel shapes. They're detected from the shape names (`a`, `Ah`, `mouth_a`,
    `Fcl_MTH_A`, `あ` and so on); change any that are wrong.
 3. Use **Preview** to look at each viseme on the avatar and adjust **Strength**.

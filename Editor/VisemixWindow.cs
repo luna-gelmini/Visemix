@@ -4,9 +4,9 @@ using UnityEditor;
 using UnityEngine;
 using VRC.SDK3.Avatars.Components;
 
-namespace VisemeMaker
+namespace Visemix
 {
-    public class VisemeMakerWindow : EditorWindow
+    public class VisemixWindow : EditorWindow
     {
         GameObject avatar;
         SkinnedMeshRenderer face;
@@ -16,10 +16,10 @@ namespace VisemeMaker
         float[] savedWeights;
         GUIStyle small;
 
-        [MenuItem("Tools/Viseme Maker")]
+        [MenuItem("Tools/Visemix")]
         static void Open()
         {
-            GetWindow<VisemeMakerWindow>("Viseme Maker").minSize = new Vector2(360, 320);
+            GetWindow<VisemixWindow>("Visemix").minSize = new Vector2(360, 320);
         }
 
         void OnDisable()
@@ -38,11 +38,11 @@ namespace VisemeMaker
                 StopPreview();
                 avatar = a;
                 face = avatar != null ? GuessFace(avatar) : null;
-                map = face != null ? VisemeMaker.Detect(face.sharedMesh) : new Dictionary<Vowel, string>();
+                map = face != null ? Visemix.Detect(face.sharedMesh) : new Dictionary<Vowel, string>();
             }
             if (avatar == null)
             {
-                EditorGUILayout.HelpBox("Pick an avatar. Viseme Maker blends its vowel shapes (A, I, U, E, O) into VRChat's 14 visemes and sets up lip sync.", MessageType.Info);
+                EditorGUILayout.HelpBox("Pick an avatar. Visemix blends its vowel shapes (A, I, U, E, O) into VRChat's 14 visemes and sets up lip sync.", MessageType.Info);
                 return;
             }
 
@@ -58,7 +58,7 @@ namespace VisemeMaker
             {
                 StopPreview();
                 face = meshes[nfi];
-                map = VisemeMaker.Detect(face.sharedMesh);
+                map = Visemix.Detect(face.sharedMesh);
             }
 
             EditorGUILayout.Space(6);
@@ -67,7 +67,7 @@ namespace VisemeMaker
             for (int i = 0; i < face.sharedMesh.blendShapeCount; i++)
             {
                 var n = face.sharedMesh.GetBlendShapeName(i);
-                if (!n.StartsWith(VisemeMaker.Prefix)) options.Add(n);
+                if (!n.StartsWith(Visemix.Prefix)) options.Add(n);
             }
             foreach (Vowel v in System.Enum.GetValues(typeof(Vowel)))
             {
@@ -87,7 +87,7 @@ namespace VisemeMaker
             float s = EditorGUILayout.Slider("Strength", strength, 0.3f, 1.5f);
             if (!Mathf.Approximately(s, strength)) { strength = s; if (preview > 0) ApplyPreview(); }
 
-            var names = new[] { "(off)" }.Concat(VisemeMaker.Visemes.Skip(1)).ToArray();
+            var names = new[] { "(off)" }.Concat(Visemix.Visemes.Skip(1)).ToArray();
             int p = EditorGUILayout.Popup("Preview", preview, names);
             if (p != preview)
             {
@@ -96,7 +96,7 @@ namespace VisemeMaker
             }
 
             string why;
-            bool ok = VisemeMaker.CanBuild(map, out why);
+            bool ok = Visemix.CanBuild(map, out why);
             if (!ok) EditorGUILayout.HelpBox(why, MessageType.Warning);
             EditorGUILayout.Space(6);
             using (new EditorGUI.DisabledScope(!ok))
@@ -109,7 +109,7 @@ namespace VisemeMaker
             if (desc != null && desc.VisemeSkinnedMesh != null) return desc.VisemeSkinnedMesh;
             return avatar.GetComponentsInChildren<SkinnedMeshRenderer>(true)
                 .Where(r => r.sharedMesh != null)
-                .OrderByDescending(r => VisemeMaker.Detect(r.sharedMesh).Count)
+                .OrderByDescending(r => Visemix.Detect(r.sharedMesh).Count)
                 .ThenByDescending(r => r.sharedMesh.blendShapeCount)
                 .FirstOrDefault();
         }
@@ -124,7 +124,7 @@ namespace VisemeMaker
                 for (int i = 0; i < savedWeights.Length; i++) savedWeights[i] = face.GetBlendShapeWeight(i);
             }
             for (int i = 0; i < savedWeights.Length; i++) face.SetBlendShapeWeight(i, savedWeights[i]);
-            foreach (var part in VisemeMaker.Recipe(VisemeMaker.Visemes[preview], map.Keys))
+            foreach (var part in Visemix.Recipe(Visemix.Visemes[preview], map.Keys))
             {
                 string shape;
                 if (!map.TryGetValue(part.Key, out shape)) continue;
@@ -146,7 +146,7 @@ namespace VisemeMaker
         void Create()
         {
             StopPreview();
-            var names = VisemeMaker.Build(face, map, strength);
+            var names = Visemix.Build(face, map, strength);
             var desc = avatar.GetComponent<VRCAvatarDescriptor>();
             if (desc != null)
             {

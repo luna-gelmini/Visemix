@@ -5,12 +5,12 @@ using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 
-namespace VisemeMaker
+namespace Visemix
 {
     public enum Vowel { A, I, U, E, O }
 
     // Builds VRChat's 14 visemes by blending a model's vowel shapes.
-    public static class VisemeMaker
+    public static class Visemix
     {
         public const string Prefix = "vrc.v_";
 
